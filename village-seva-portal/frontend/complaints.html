@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaints — Village Seva Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .priority-normal   { background:#f3f4f6; color:#374151; }
+    .priority-urgent   { background:#fef9c3; color:#854d0e; }
+    .priority-emergency{ background:#fee2e2; color:#991b1b; }
+    .complaint-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .admin-note {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #166534;
+      margin-top: 8px;
+    }
+    .complaint-id {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .form-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-panel.open { display: block; }
+  </style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div style="width:36px;height:36px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--primary);line-height:1.2;">Gram Panchayat</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Digital Seva Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);padding:10px 12px 6px;">Citizen Services</div>
+      <a href="index.html" class="nav-link" data-nav="home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        Home
+      </a>
+      <a href="complaints.html" class="nav-link active" data-nav="complaints">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Complaints
+      </a>
+      <a href="schemes.html" class="nav-link" data-nav="schemes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Govt Schemes
+      </a>
+      <a href="health.html" class="nav-link" data-nav="health">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Health Appointment
+      </a>
+      <a href="profile.html" class="nav-link" data-nav="profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        My Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius-md);background:var(--bg-surface);">
+        <div class="user-avatar" id="sidebarAvatar">U</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarName">—</div>
+          <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarEmail">—</div>
+          <span class="role-badge role-citizen mt-4" id="sidebarRole">Citizen</span>
+        </div>
+      </div>
+      <button onclick="logoutUser()" class="btn-secondary w-full btn-sm" style="margin-top:8px;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="top-header">
+      <div style="font-size:13px;color:var(--text-secondary);">ग्राम पंचायत Digital Seva Portal</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="user-avatar" id="headerAvatar">U</div>
+        <span style="font-size:13px;font-weight:500;" id="headerName">—</span>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <!-- Page header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+          <div class="page-title">My Complaints</div>
+          <div class="page-subtitle">Track and manage your civic complaints</div>
+        </div>
+        <button class="btn-primary btn-sm" id="toggleBtn" onclick="toggleForm()">+ New Complaint</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-number" id="statTotal">—</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:#dc2626;" id="statOpen">—</div>
+          <div class="stat-label">Open</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:#1e40af;" id="statProgress">—</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:#166534;" id="statResolved">—</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+      </div>
+
+      <!-- New complaint form -->
+      <div class="form-panel" id="formPanel">
+        <div style="font-size:15px;font-weight:600;margin-bottom:16px;">File New Complaint</div>
+        <form id="complaintForm" onsubmit="submitComplaint(event)">
+          <div class="form-grid-2" style="margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Complaint Type</label>
+              <select id="cType" class="input-field" required>
+                <option value="">Select type...</option>
+                <option>Road / Infrastructure</option>
+                <option>Water Supply</option>
+                <option>Electricity</option>
+                <option>Sanitation / Drainage</option>
+                <option>Public Distribution</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Priority</label>
+              <select id="cPriority" class="input-field">
+                <option value="Normal">Normal</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Emergency">Emergency</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input id="cLocation" type="text" class="input-field" placeholder="Street, ward or landmark" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="cDesc" class="input-field" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Photo URL <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+            <input id="cPhoto" type="url" class="input-field" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn-primary w-full" id="submitBtn" style="justify-content:center;">Submit Complaint</button>
+        </form>
+      </div>
+
+      <!-- Complaints list -->
+      <div id="complaintsList">
+        <div style="text-align:center;padding:32px;color:var(--text-muted);">
+          <div class="spinner" style="margin:0 auto 10px;"></div>Loading...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+<script src="js/complaints.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Village Seva Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0fdf4 0%, #e1f5ee 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-md);
+    }
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .portal-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 2px;
+    }
+    .role-toggle {
+      display: flex;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 22px;
+      gap: 4px;
+    }
+    .role-pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background 0.15s, color 0.15s;
+      user-select: none;
+    }
+    .role-pill.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .demo-link {
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-top: 6px;
+      display: inline-block;
+    }
+    .auth-footer {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 20px;
+    }
+    .auth-footer a { color: var(--primary); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+        <path d="M9 21V12h6v9"/>
+      </svg>
+    </div>
+    <div>
+      <div class="portal-title">ग्राम पंचायत Seva Portal</div>
+      <div class="portal-subtitle">Digital services for rural citizens</div>
+    </div>
+  </div>
+
+  <!-- Role toggle -->
+  <div class="role-toggle">
+    <div class="role-pill active" id="pill-citizen" onclick="setRole('citizen')">🧑 Citizen</div>
+    <div class="role-pill" id="pill-admin" onclick="setRole('admin')">🏛️ Admin / Officer</div>
+  </div>
+
+  <!-- Form -->
+  <form id="loginForm" onsubmit="handleLogin(event)">
+    <div class="form-group">
+      <label class="form-label" for="email">Email address</label>
+      <input id="email" type="email" class="input-field" placeholder="you@example.com" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <input id="password" type="password" class="input-field" placeholder="Enter your password" required />
+    </div>
+
+    <button type="submit" class="btn-primary w-full" id="loginBtn" style="justify-content:center;">
+      Login
+    </button>
+
+    <div style="text-align:center;">
+      <button type="button" class="demo-link" onclick="fillDemo()">Use demo credentials</button>
+    </div>
+  </form>
+
+  <div class="auth-footer">
+    New citizen? <a href="register.html">Register here</a>
+  </div>
+</div>
+
+<!-- Firebase compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+
+<script>
+  // Redirect if already logged in
+  const existing = getCurrentUser();
+  if (existing) {
+    window.location.href = existing.role === "admin" ? "admin-dashboard.html" : "index.html";
+  }
+
+  let activeRole = "citizen";
+
+  function setRole(role) {
+    activeRole = role;
+    document.getElementById("pill-citizen").classList.toggle("active", role === "citizen");
+    document.getElementById("pill-admin").classList.toggle("active", role === "admin");
+  }
+
+  function fillDemo() {
+    if (activeRole === "admin") {
+      document.getElementById("email").value = "admin@panchayat.gov.in";
+      document.getElementById("password").value = "Admin@1234";
+    } else {
+      document.getElementById("email").value = "citizen@demo.com";
+      document.getElementById("password").value = "Demo@1234";
+    }
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const btn = document.getElementById("loginBtn");
+
+    btn.disabled = true;
+    btn.textContent = "Logging in...";
+
+    try {
+      const user = await loginUser(email, password);
+      showToast("Welcome back, " + (user.name || user.email) + "!");
+      setTimeout(() => {
+        window.location.href = user.role === "admin" ? "admin-dashboard.html" : "index.html";
+      }, 600);
+    } catch (err) {
+      showToast(err.message || "Login failed. Please try again.", "error");
+      btn.disabled = false;
+      btn.textContent = "Login";
+    }
+  }
+</script>
+</body>
+</html>

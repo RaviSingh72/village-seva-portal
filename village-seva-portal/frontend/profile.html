@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Village Seva Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--text-secondary); }
+    .info-value { font-weight: 500; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div style="width:36px;height:36px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--primary);line-height:1.2;">Gram Panchayat</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Digital Seva Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);padding:10px 12px 6px;">Citizen Services</div>
+      <a href="index.html" class="nav-link" data-nav="home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        Home
+      </a>
+      <a href="complaints.html" class="nav-link" data-nav="complaints">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Complaints
+      </a>
+      <a href="schemes.html" class="nav-link" data-nav="schemes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Govt Schemes
+      </a>
+      <a href="health.html" class="nav-link" data-nav="health">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Health Appointment
+      </a>
+      <a href="profile.html" class="nav-link active" data-nav="profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        My Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius-md);background:var(--bg-surface);">
+        <div class="user-avatar" id="sidebarAvatar">U</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarName">—</div>
+          <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarEmail">—</div>
+        </div>
+      </div>
+      <button onclick="logoutUser()" class="btn-secondary w-full btn-sm" style="margin-top:8px;justify-content:center;">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="top-header">
+      <div style="font-size:13px;color:var(--text-secondary);">ग्राम पंचायत Digital Seva Portal</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="user-avatar" id="headerAvatar">U</div>
+        <span style="font-size:13px;font-weight:500;" id="headerName">—</span>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <div style="margin-bottom:20px;">
+        <div class="page-title">My Profile</div>
+        <div class="page-subtitle">View and update your personal information</div>
+      </div>
+
+      <div style="max-width:540px;">
+
+        <!-- Avatar + identity -->
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div class="profile-avatar" id="profileAvatar">U</div>
+            <div>
+              <div style="font-size:18px;font-weight:700;" id="profileName">—</div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;" id="profileEmail">—</div>
+              <span class="role-badge role-citizen mt-4" id="profileRole">Citizen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable form -->
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Personal Details</div>
+          <form id="profileForm" onsubmit="saveProfile(event)">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input id="pName" type="text" class="input-field" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input id="pEmail" type="email" class="input-field" disabled style="opacity:0.6;cursor:not-allowed;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Aadhaar Number</label>
+              <input id="pAadhaar" type="text" class="input-field" disabled style="opacity:0.6;cursor:not-allowed;" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Mobile Number</label>
+                <input id="pMobile" type="tel" class="input-field" placeholder="10-digit number" maxlength="10" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ward / Mohalla</label>
+                <input id="pWard" type="text" class="input-field" placeholder="Ward or Mohalla" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Address</label>
+              <textarea id="pAddress" class="input-field" rows="2" placeholder="House no., street, village..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="saveBtn">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Account info -->
+        <div class="card">
+          <div style="font-size:15px;font-weight:600;margin-bottom:12px;">Account Information</div>
+          <div class="info-row">
+            <span class="info-label">Member since</span>
+            <span id="memberSince">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">User ID</span>
+            <span class="info-value" id="userId">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Account status</span>
+            <span class="badge badge-resolved" id="accountStatus">Active</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

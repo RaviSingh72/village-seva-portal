@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Village Seva Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0fdf4 0%, #e1f5ee 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+    .register-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow-md);
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .auth-footer {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: 20px;
+    }
+    .auth-footer a { color: var(--primary); font-weight: 500; }
+    .field-error {
+      font-size: 12px;
+      color: #dc2626;
+      margin-top: 4px;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="register-card">
+  <!-- Header -->
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+        <path d="M9 21V12h6v9"/>
+      </svg>
+    </div>
+    <div>
+      <div style="font-size:18px;font-weight:700;color:var(--primary);">Citizen Registration</div>
+      <div style="font-size:13px;color:var(--text-secondary);">Create your Seva Portal account</div>
+    </div>
+  </div>
+
+  <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+
+    <!-- Row 1: Name + Email -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="name">Full Name <span style="color:#dc2626">*</span></label>
+        <input id="name" type="text" class="input-field" placeholder="Ramesh Kumar" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address <span style="color:#dc2626">*</span></label>
+        <input id="email" type="email" class="input-field" placeholder="you@example.com" required />
+      </div>
+    </div>
+
+    <!-- Row 2: Password + Mobile -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="password">Password <span style="color:#dc2626">*</span></label>
+        <input id="password" type="password" class="input-field" placeholder="Min. 6 characters" required />
+        <div class="field-error" id="passwordError">Password must be at least 6 characters.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="mobile">Mobile Number</label>
+        <input id="mobile" type="tel" class="input-field" placeholder="9876543210" maxlength="10" />
+      </div>
+    </div>
+
+    <!-- Row 3: Aadhaar + Ward -->
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label" for="aadhaar">Aadhaar Number</label>
+        <input id="aadhaar" type="text" class="input-field" placeholder="12-digit number" maxlength="12" />
+        <div class="field-error" id="aadhaarError">Aadhaar must be exactly 12 digits.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ward">Ward / Mohalla</label>
+        <input id="ward" type="text" class="input-field" placeholder="Ward No. or Mohalla name" />
+      </div>
+    </div>
+
+    <!-- Address full width -->
+    <div class="form-group">
+      <label class="form-label" for="address">Address</label>
+      <textarea id="address" class="input-field" placeholder="House no., street, village, district..." rows="2"></textarea>
+    </div>
+
+    <button type="submit" class="btn-primary w-full" id="registerBtn" style="justify-content:center;">
+      Create Account
+    </button>
+  </form>
+
+  <div class="auth-footer">
+    Already registered? <a href="login.html">Login here</a>
+  </div>
+</div>
+
+<!-- Firebase compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+
+<script>
+  // Redirect if already logged in
+  const existing = getCurrentUser();
+  if (existing) window.location.href = "index.html";
+
+  function clearErrors() {
+    document.querySelectorAll(".field-error").forEach(el => el.classList.remove("visible"));
+  }
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = msg; el.classList.add("visible"); }
+  }
+
+  function validate() {
+    clearErrors();
+    let valid = true;
+
+    const password = document.getElementById("password").value;
+    if (password.length < 6) {
+      showError("passwordError", "Password must be at least 6 characters.");
+      valid = false;
+    }
+
+    const aadhaar = document.getElementById("aadhaar").value.trim();
+    if (aadhaar && !/^\d{12}$/.test(aadhaar)) {
+      showError("aadhaarError", "Aadhaar must be exactly 12 digits.");
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  async function handleRegister(e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const btn = document.getElementById("registerBtn");
+    btn.disabled = true;
+    btn.textContent = "Creating account...";
+
+    const formData = {
+      name:     document.getElementById("name").value.trim(),
+      email:    document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value,
+      mobile:   document.getElementById("mobile").value.trim(),
+      aadhaar:  document.getElementById("aadhaar").value.trim(),
+      ward:     document.getElementById("ward").value.trim(),
+      address:  document.getElementById("address").value.trim(),
+    };
+
+    try {
+      await registerUser(formData);
+      showToast("Account created! Welcome to Seva Portal.");
+      setTimeout(() => { window.location.href = "index.html"; }, 800);
+    } catch (err) {
+      showToast(err.message || "Registration failed. Please try again.", "error");
+      btn.disabled = false;
+      btn.textContent = "Create Account";
+    }
+  }
+</script>
+</body>
+</html>

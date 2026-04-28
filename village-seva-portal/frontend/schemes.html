@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Govt Schemes — Village Seva Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .cat-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .cat-pill:hover  { border-color: var(--primary); color: var(--primary); }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .scheme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+    .scheme-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .scheme-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .scheme-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .scheme-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .scheme-benefits { font-size: 12px; color: #166534; font-weight: 500; }
+    .scheme-eligibility { font-size: 12px; color: var(--text-secondary); }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      font-size: 11px;
+      padding: 2px 8px;
+    }
+
+    /* Category badge colors */
+    .cat-Agriculture { background:#dcfce7; color:#166534; }
+    .cat-Housing     { background:#dbeafe; color:#1e40af; }
+    .cat-Education   { background:#fef9c3; color:#854d0e; }
+    .cat-Health      { background:#fee2e2; color:#991b1b; }
+    .cat-Women       { background:#fce7f3; color:#9d174d; }
+    .cat-Employment  { background:#ede9fe; color:#5b21b6; }
+    .cat-Finance     { background:#e0f2fe; color:#0369a1; }
+    .cat-default     { background:var(--primary-pale); color:var(--primary); }
+
+    /* Skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border-radius: var(--radius-sm);
+    }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="layout-with-sidebar">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div style="width:36px;height:36px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--primary);line-height:1.2;">Gram Panchayat</div>
+        <div style="font-size:11px;color:var(--text-secondary);">Digital Seva Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);padding:10px 12px 6px;">Citizen Services</div>
+      <a href="index.html" class="nav-link" data-nav="home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        Home
+      </a>
+      <a href="complaints.html" class="nav-link" data-nav="complaints">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Complaints
+      </a>
+      <a href="schemes.html" class="nav-link active" data-nav="schemes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Govt Schemes
+      </a>
+      <a href="health.html" class="nav-link" data-nav="health">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Health Appointment
+      </a>
+      <a href="profile.html" class="nav-link" data-nav="profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        My Profile
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius-md);background:var(--bg-surface);">
+        <div class="user-avatar" id="sidebarAvatar">U</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarName">—</div>
+          <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sidebarEmail">—</div>
+        </div>
+      </div>
+      <button onclick="logoutUser()" class="btn-secondary w-full btn-sm" style="margin-top:8px;justify-content:center;">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <header class="top-header">
+      <div style="font-size:13px;color:var(--text-secondary);">ग्राम पंचायत Digital Seva Portal</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="user-avatar" id="headerAvatar">U</div>
+        <span style="font-size:13px;font-weight:500;" id="headerName">—</span>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <div style="margin-bottom:20px;">
+        <div class="page-title">Government Schemes</div>
+        <div class="page-subtitle">Browse welfare schemes available for rural citizens</div>
+      </div>
+
+      <!-- Search -->
+      <div style="margin-bottom:16px;">
+        <input id="searchInput" type="text" class="input-field" placeholder="🔍  Search schemes by name, description or tag..." style="max-width:480px;" oninput="onSearch()" />
+      </div>
+
+      <!-- Category pills -->
+      <div class="category-pills" id="categoryPills">
+        <span class="cat-pill active" data-cat="" onclick="selectCategory(this)">All</span>
+        <span class="cat-pill" data-cat="Agriculture" onclick="selectCategory(this)">🌾 Agriculture</span>
+        <span class="cat-pill" data-cat="Housing" onclick="selectCategory(this)">🏠 Housing</span>
+        <span class="cat-pill" data-cat="Education" onclick="selectCategory(this)">📚 Education</span>
+        <span class="cat-pill" data-cat="Health" onclick="selectCategory(this)">🏥 Health</span>
+        <span class="cat-pill" data-cat="Women" onclick="selectCategory(this)">👩 Women</span>
+        <span class="cat-pill" data-cat="Employment" onclick="selectCategory(this)">💼 Employment</span>
+        <span class="cat-pill" data-cat="Finance" onclick="selectCategory(this)">💰 Finance</span>
+      </div>
+
+      <!-- Schemes grid -->
+      <div class="grid-3" id="schemesGrid">
+        <!-- skeleton -->
+        <div class="skeleton-card"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:12px;width:100%;"></div><div class="skeleton" style="height:12px;width:80%;"></div></div>
+        <div class="skeleton-card"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:12px;width:100%;"></div><div class="skeleton" style="height:12px;width:80%;"></div></div>
+        <div class="skeleton-card"><div class="skeleton" style="height:16px;width:60%;"></div><div class="skeleton" style="height:12px;width:100%;"></div><div class="skeleton" style="height:12px;width:80%;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+<script src="js/schemes.js"></script>
+</body>
+</html>
